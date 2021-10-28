@@ -1,0 +1,1 @@
+![](https://www.tu-ilmenau.de/fileadmin/_processed_/4/4/csm_IMG_1041_cropped_0160616c02.jpg)
