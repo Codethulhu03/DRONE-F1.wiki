@@ -7,6 +7,7 @@ This guide contains a currently working method to install Morse Simulator and by
 2. [Installing & activating the correct python version](#python)
 3. [Installing Blender 2.79b](#blender)
 4. [Installing Morse](#morse)
+5. [Usage in Python](#morseInPython)
 
 ## Requirements <a name="requirements"></a>
 
@@ -99,3 +100,12 @@ morse check
 It should say : **Your environment is correctly setup to run MORSE.**
 
 Now you no longer need python 3.5.3 as your system interpreter. You can switch back using `pyenv global system`
+
+## Usage in Python <a name="morseInPython"></a>
+To use morse with python you'll need the pymorse package
+```
+pip3 install pymorse
+```
+Now you can start using python with morse simulator, for a demo take a look at\
+[Sample Morse Project](https://github.com/Codethulhu03/DRONE-F1/tree/main/MorseDemo)\
+First run the environment with `morse run morseEnvironment.py` and than start the controller with `python3 controlMorseSim.py`
