@@ -1,1 +1,1 @@
-_A wiki by the ICS Group at the TU-Ilmenau. For more info visit: https://www.tu-ilmenau.de/iks/_
+_A wiki by the ICS Group at the TU-Ilmenau. For more infos visit: https://www.tu-ilmenau.de/iks/_
