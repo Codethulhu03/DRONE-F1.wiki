@@ -21,7 +21,7 @@ With this we want to help future students at understanding the complex systems a
 -  [Getting started with Ardupilot](https://ardupilot.org/dev/index.html)
 
 
->A knowledge of Ardupilot is only neccessary for potential hardware modification.
+>Knowledge of Ardupilot is only neccessary for potential hardware modification.
 
 
 
