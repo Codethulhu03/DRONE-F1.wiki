@@ -20,7 +20,7 @@ To set up the XU4 four things are needed:
 
 ## Operating system <a name="os"></a>
 
-Download the newest ubuntu-xx.xx.x-x.xx-minimal-odroid-xu4-xxxxxxxx.img.xz file from the [odroid wiki](https://wiki.odroid.com/odroid-xu4/odroid-xu4).  
+Download the latest ubuntu-xx.xx.x-x.xx-minimal-odroid-xu4-xxxxxxxx.img.xz file from the [odroid wiki](https://wiki.odroid.com/odroid-xu4/odroid-xu4).  
 Flash the image to the microSD card (on windows use [balenaEtcher](https://www.balena.io/etcher/) others like [Rufus](https://rufus.ie) might not work).  
 Insert the microSD card into the slot on the XU4 and set the boot switch to the microSD postition (in the direction of the HDMI port).  
 Make sure the other devices mentioned above are connected correctly and power up the XU4.  
