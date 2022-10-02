@@ -16,7 +16,7 @@ To create a config go to __Setup > Manage DRONE Configs__
 Give your new config a name, select a DRONEs main.py file and select a config.yml file to run with DRONE.
 
 The python interpreter could be __python__ or __python3__ on linux. Optionally you could also give the path to a virtual environment. In a nutshell, whatever you would put into your terminal to run DRONE, e.g. `<interpreter> main.py`.  
-The interpreter should have all the nessacary pip packages to run *DRONE*.
+The interpreter should have all the necassary pip packages to run *DRONE*.
 
 To create a mission go to __Setup > Manage DRONE Missions__ 
 
