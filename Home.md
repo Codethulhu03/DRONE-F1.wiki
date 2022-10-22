@@ -11,7 +11,7 @@ With this we want to help future students at understanding the complex systems a
 
 ### Usage Guides
 
--  [Using the ICS DigitalTwinManager](https://github.com/Codethulhu03/DRONE-F1/wiki/DigitalTwinManager-Usage)
+-  [Using the ICS DigitalTwinManager](https://github.com/Codethulhu03/DRONE-F1/wiki/DigitalTwinManagerUsage)
 
 -  [Getting started with Dronekit](https://dronekit-python.readthedocs.io/en/latest/guide/quick_start.html)
 
