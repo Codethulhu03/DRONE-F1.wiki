@@ -28,7 +28,7 @@ With this we want to help future students at understanding the complex systems a
 
 ## Documents
 ---
--  [Copter Introduction Presentation WS21/22](https://github.com/Codethulhu03/DRONE-F1/blob/main/Kopter%20Einf%C3%BChrung.pdf)
+
 
 ## Other Copter Projects from ICS:
 ---
