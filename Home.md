@@ -15,10 +15,7 @@ With this we want to help future students at understanding the complex systems a
 
 -  [Getting started with Dronekit](https://dronekit-python.readthedocs.io/en/latest/guide/quick_start.html)
 
--  [Getting started with MorseSimulator](https://www.openrobots.org/morse/doc/stable/tutorials.html)
-
 -  [Getting started with MAVLink](https://mavlink.io/en/)
-
 
 -  [Getting started with Ardupilot](https://ardupilot.org/dev/index.html)
 
