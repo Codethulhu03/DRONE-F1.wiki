@@ -27,7 +27,7 @@ After reading the configuration file the program will loosely check for any erro
 
 Modules communicate internally through events. They raise (`_raise(event)`) events which get transferred by their mediator and then handled by all subscribing modules. 
 
-## Decorators
+### Decorators
 Python decorators are used to register a method as event processing methods. Decorators will be inherited by subclasses.
 
 Currently, four decorators are usable for most methods:
@@ -38,3 +38,59 @@ Currently, four decorators are usable for most methods:
 | `@evaluate` | EventType to send | Method returning value will be sent as event of given type |
 
 Processing methods must have exactly two arguments: `self, data`, evaluating methods must return a data object (type specified in [EventType](https://github.com/Codethulhu03/DRONE-F1/blob/stripped/utils/events/EventType.py)). 
+
+
+## Module structure
+* A module can be described as an asynchronously threaded event processor that implements one separate function of the drone system. 
+* Modules run in a two phase loop separated by the `powered` and `active` states. 
+* If a module is `powered` it can be started and stopped at will - which de-/activates the processing loop. 
+* The thread will die when a module powers down. 
+* While in its active state, a module will act as a basic event processor, working through the event queue and calling the overridable `_run` method once per pass.
+
+#### Method Overview:
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `__init__` | Python intialization | receives mediator for event processing, logger for outputs, configData for user configuration |
+| `_initialize` | Instance specific initialization (extends \_\_init\_\_) | runs on `INITIALIZATION`-Event |
+| `_powerUp` | Code run before first loop | runs on `POWER_UP`-Event |
+| `_powerDown` | Code run after last loop | runs on `POWER_DOWN`-Event |
+| `activate` | Activate the module | called manually, must set `self._active = True` |
+| `deactivate` | Deactivate the module | called manually, must set `self._active = False` |
+| `_run` | Called once per loop pass | Implement module logic here |
+
+* It might be wise to call these base methods in their overriden functions.
+* Overriding any other method is to be considered carefully.
+
+## Module specializations
+There are specific module types that handle a specialized task. Below is an overview of the existing specializations.
+
+### Controller
+Controllers are modules that should be used to change data/procedure of the UAV.
+
+They contain a copy of the current DroneData in their variable `_data`.
+
+#### Channel Controller
+Channel controllers are specific communicative controllers that control the information flow of a (virtual) communication channel.
+
+They contain a CommunicationChannel `_channel` to control and an interval `_interval` in which to send the channels data package.  
+
+#### Flight Controller
+Flight controllers are used to control the UAVs flight-behaviour. 
+
+They implement following methods:
+* `_takeOff(self, data: CommandData)`
+* `_holdPosition(self, data: CommandData)`
+* `_returnToLaunch(self, data: CommandData)`
+* `_land(self, data: CommandData)`
+* `_goto(self, data: CommandData)`
+
+And contain a copy of the route `_route` as a list of Vectors, the current Target `_currentTarget` as a Vector and their home location `_home` as Coordinates.
+
+### Communication Interface
+Communication Interfaces handle transmitting and receiving of (network)packets over one networking protocol.
+
+### Sensor
+Sensors read RawData from a source and transform it into SensorData.
+
+### Evaluator
+Evaluators read SensorData and output PartialDroneData which can update the respective elements of the DroneData.
