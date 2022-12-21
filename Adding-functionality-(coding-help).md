@@ -39,7 +39,7 @@ Currently, three decorators are usable for most methods:
 | `@processAny`| EventType list to process | Method gets called on any of these events |
 | `@evaluate` | EventType to send | Method returning value will be sent as event of given type |
 
-Processing methods must have exactly two arguments: `self, data`, evaluating methods must return a data object (type specified in [EventType](https://github.com/Codethulhu03/DRONE-F1/blob/stripped/utils/events/EventType.py)). 
+Processing methods must have exactly two arguments: `self, data`, evaluating methods must return a data object (type specified in [EventType](https://github.com/Codethulhu03/DRONE-F1/blob/stripped/utils/events/EventType.py)). Processing decorators will be inherited, so the decorator can be omitted from subclasses.
 
 
 ## Module structure
