@@ -32,7 +32,7 @@ Modules communicate internally through events. They raise (`_raise(event)`) even
 ### Decorators
 Python decorators are used to register a method as event processing methods. Decorators will be inherited by subclasses.
 
-Currently, four decorators are usable for most methods:
+Currently, three decorators are usable for most methods:
 | Decorator | Arguments | Description |
 | --------- | --------- | ----------- |
 | `@process` | EventType to process | Method gets called on this event |
