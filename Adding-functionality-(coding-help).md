@@ -69,12 +69,12 @@ Controllers are modules that should be used to change data/procedure of the UAV.
 
 They contain a copy of the current DroneData in their variable `_data`.
 
-#### Channel Controller
+#### _Channel Controller_
 Channel controllers are specific communicative controllers that control the information flow of a (virtual) communication channel.
 
 They contain a CommunicationChannel `_channel` to control and an interval `_interval` in which to send the channels data package.  
 
-#### Flight Controller
+#### _Flight Controller_
 Flight controllers are used to control the UAVs flight-behaviour. 
 
 They implement following methods:
