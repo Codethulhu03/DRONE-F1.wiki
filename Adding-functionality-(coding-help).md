@@ -58,7 +58,9 @@ Processing methods must have exactly two arguments: `self, data`, evaluating met
 | `_powerDown` | Code run after last loop | runs on `POWER_DOWN`-Event |
 | `activate` | Activate the module | called manually, must set `self._active = True` |
 | `deactivate` | Deactivate the module | called manually, must set `self._active = False` |
-| `_run` | Called once per loop pass | Implement module logic here |
+| `_preProcess` | Called once per loop pass before `_process` | Implement module logic here |
+| `_process` | Called once per loop pass | Handle EventQueue - Shouldn't be overridden |
+| `_postProcess` | Called once per loop pass after `_process` | Implement module logic here |
 
 * It might be wise to call these base methods in their overriden functions.
 * Overriding any other method is to be considered carefully.
