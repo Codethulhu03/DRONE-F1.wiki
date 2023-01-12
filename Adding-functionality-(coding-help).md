@@ -48,6 +48,8 @@ Processing methods must have exactly two arguments: `self, data`, evaluating met
 * If a module is `powered` it can be started and stopped at will - which de-/activates the processing loop. 
 * The thread will die when a module powers down. 
 * While in its active state, a module will act as a basic event processor, working through the event queue and calling the overridable `_run` method once per pass.
+* A usable module needs to be imported in their respective packages init.py file for the software to recognize it - apending it to the configuration file
+* Any module can define a dictionary `ARGS: dict[str, Any]` containing configuration arguments and their default values. Those arguments can then be configured in the YAML configuration file
 
 #### Method Overview:
 | Signature | Description | Notes |
@@ -98,3 +100,9 @@ Sensors read RawData from a source and transform it into SensorData.
 
 ### Evaluator
 Evaluators read SensorData and output PartialDroneData which can update the respective elements of the DroneData.
+
+# Configuration
+The main.py can be given a YAML configuration file to use, if it is not specified it will fallback to the default config.yml - If the program encounters any kind of error while loading the config, it will revert the file back to default values and save the original in [config-name].backup.yml
+
+## config.yml
+The config is a YAML file, containing all available modules in `AVAILABLE` and their respective arguments in `configuration: [module-name]`. Modules that should be active at runtime need to be selected in the `modules`-section. Drone-specific arguments like `descriptor`, `home`(Coordinates), `id` are found in the `drone`-section. The `mission`-value is currently unused. 
