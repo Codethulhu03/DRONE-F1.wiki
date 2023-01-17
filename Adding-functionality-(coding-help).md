@@ -63,6 +63,7 @@ Processing methods must have exactly two arguments: `self, data`, evaluating met
 | `_preProcess` | Called once per loop pass before `_process` | Implement module logic here |
 | `_process` | Called once per loop pass | Handle EventQueue - Shouldn't be overridden |
 | `_postProcess` | Called once per loop pass after `_process` | Implement module logic here |
+| `_asyncProcess` | Runs in seperate loop, every `_interval` seconds (see config) | Implement module logic here |
 
 * It might be wise to call these base methods in their overriden functions.
 * Overriding any other method is to be considered carefully.
